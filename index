@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz de Cultura General</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <h1>🧠 Quiz de Cultura General</h1>
+    <p>Single Page Application · AJAX · JSON</p>
+  </header>
+
+  <main>
+
+    <!-- Mensaje de error (se muestra solo si algo falla al cargar los archivos) -->
+    <div id="error" class="error oculto" role="alert"></div>
+
+    <!-- ========== PANTALLA 1: INICIO ========== -->
+    <section id="pantalla-inicio" class="caja pantalla">
+      <h2>¡Bienvenido!</h2>
+      <p>Escribe tu nombre, elige una categoría y responde 10 preguntas.</p>
+
+      <label class="campo" for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" maxlength="20" placeholder="Ej: Juan">
+
+      <h3>Elige una categoría</h3>
+      <!-- Las categorías las dibuja JavaScript con los datos de data/categorias.json -->
+      <div id="lista-categorias">
+        <p>Cargando categorías...</p>
+      </div>
+
+      <button id="btn-comenzar" disabled>Comenzar</button>
+    </section>
+
+    <!-- ========== PANTALLA 2: PREGUNTAS (oculta al inicio) ========== -->
+    <section id="pantalla-quiz" class="caja pantalla oculto">
+      <div class="cabecera-quiz">
+        <span id="categoria-actual"></span>
+        <span id="numero"></span>
+      </div>
+
+      <!-- Barra de progreso -->
+      <div class="barra"><div id="barra-progreso"></div></div>
+
+      <img id="imagen" src="" alt="Imagen de la pregunta">
+      <h2 id="pregunta"></h2>
+
+      <!-- Las 4 opciones. Todos los radios tienen el mismo name: solo se puede marcar uno -->
+      <div class="opciones">
+        <label class="opcion"><input type="radio" name="respuesta" value="0"><span id="op0"></span></label>
+        <label class="opcion"><input type="radio" name="respuesta" value="1"><span id="op1"></span></label>
+        <label class="opcion"><input type="radio" name="respuesta" value="2"><span id="op2"></span></label>
+        <label class="opcion"><input type="radio" name="respuesta" value="3"><span id="op3"></span></label>
+      </div>
+
+      <p id="aviso" class="aviso"></p>
+      <button id="btn-responder">Responder</button>
+    </section>
+
+    <!-- ========== PANTALLA 3: RESULTADO (oculta al inicio) ========== -->
+    <section id="pantalla-resultado" class="caja pantalla oculto">
+      <h2 id="titulo-resultado"></h2>
+      <div id="puntaje" class="puntaje"></div>
+      <p id="detalle"></p>
+      <p id="mensaje" class="mensaje"></p>
+      <p id="record" class="record"></p>
+
+      <h3>Revisión de tus respuestas</h3>
+      <ol id="revision" class="revision"></ol>
+
+      <div class="botones">
+        <button id="btn-reiniciar">Jugar de nuevo</button>
+        <button id="btn-categoria" class="secundario">Cambiar categoría</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p>HTML5 · CSS3 · JavaScript</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
