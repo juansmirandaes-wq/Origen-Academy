@@ -1,0 +1,242 @@
+[
+  {
+    "pregunta": "¿Cuál es la capital de Colombia?",
+    "imagen": "images/bogota.svg",
+    "alt": "Edificios de una ciudad",
+    "opciones": ["Medellín", "Bogotá", "Cali", "Cartagena"],
+    "correcta": 1
+  },
+  {
+    "pregunta": "¿Cuál es el río más caudaloso del mundo?",
+    "imagen": "images/amazonas.svg",
+    "alt": "Ola de agua",
+    "opciones": ["Nilo", "Misisipi", "Amazonas", "Danubio"],
+    "correcta": 2
+  },
+  {
+    "pregunta": "¿En qué continente se encuentra Egipto?",
+    "imagen": "images/egipto.svg",
+    "alt": "Camello",
+    "opciones": ["África", "Asia", "Europa", "Oceanía"],
+    "correcta": 0
+  },
+  {
+    "pregunta": "¿Cuál es el océano más grande del planeta?",
+    "imagen": "images/oceano.svg",
+    "alt": "Barco en el mar",
+    "opciones": ["Atlántico", "Índico", "Ártico", "Pacífico"],
+    "correcta": 3
+  },
+  {
+    "pregunta": "¿En qué año llegó Cristóbal Colón a América?",
+    "imagen": "images/colon.svg",
+    "alt": "Velero",
+    "opciones": ["1492", "1519", "1810", "1776"],
+    "correcta": 0
+  },
+  {
+    "pregunta": "¿En qué año fue el Grito de Independencia de Colombia (20 de julio)?",
+    "imagen": "images/independencia.svg",
+    "alt": "Campana",
+    "opciones": ["1819", "1821", "1810", "1830"],
+    "correcta": 2
+  },
+  {
+    "pregunta": "¿Cuál es el país más grande del mundo por superficie?",
+    "imagen": "images/rusia.svg",
+    "alt": "Mapa del mundo",
+    "opciones": ["Canadá", "China", "Estados Unidos", "Rusia"],
+    "correcta": 3
+  },
+  {
+    "pregunta": "¿Qué cordillera recorre América del Sur de norte a sur?",
+    "imagen": "images/andes.svg",
+    "alt": "Montañas",
+    "opciones": ["Los Alpes", "Los Andes", "El Himalaya", "Las Rocosas"],
+    "correcta": 1
+  },
+  {
+    "pregunta": "¿Cuál es la capital de Japón?",
+    "imagen": "images/tokio.svg",
+    "alt": "Torre de Tokio",
+    "opciones": ["Pekín", "Seúl", "Tokio", "Bangkok"],
+    "correcta": 2
+  },
+  {
+    "pregunta": "¿Cuál es el desierto cálido más grande del mundo?",
+    "imagen": "images/sahara.svg",
+    "alt": "Desierto",
+    "opciones": ["Gobi", "Atacama", "Kalahari", "Sahara"],
+    "correcta": 3
+  }
+]
+
+[
+  {
+    "pregunta": "¿Cuál es el símbolo químico del oro?",
+    "imagen": "images/oro.svg",
+    "alt": "Medalla de oro",
+    "opciones": ["Ag", "Au", "Fe", "Go"],
+    "correcta": 1
+  },
+  {
+    "pregunta": "¿Qué órgano bombea la sangre por todo el cuerpo?",
+    "imagen": "images/corazon.svg",
+    "alt": "Corazón",
+    "opciones": ["Pulmón", "Hígado", "Corazón", "Riñón"],
+    "correcta": 2
+  },
+  {
+    "pregunta": "¿Cuántos huesos tiene aproximadamente el cuerpo de un adulto?",
+    "imagen": "images/huesos.svg",
+    "alt": "Hueso",
+    "opciones": ["106", "306", "412", "206"],
+    "correcta": 3
+  },
+  {
+    "pregunta": "¿Qué gas necesitamos respirar para vivir?",
+    "imagen": "images/oxigeno.svg",
+    "alt": "Aire",
+    "opciones": ["Oxígeno", "Nitrógeno", "Helio", "Dióxido de carbono"],
+    "correcta": 0
+  },
+  {
+    "pregunta": "¿Cuál es el planeta más grande del sistema solar?",
+    "imagen": "images/jupiter.svg",
+    "alt": "Planeta con anillos",
+    "opciones": ["Saturno", "Júpiter", "Neptuno", "Tierra"],
+    "correcta": 1
+  },
+  {
+    "pregunta": "¿Qué significa la sigla CPU en un computador?",
+    "imagen": "images/cpu.svg",
+    "alt": "Computador portátil",
+    "opciones": ["Computadora Personal Universal", "Control Principal de Usuario", "Unidad Central de Procesamiento", "Centro de Programas Unidos"],
+    "correcta": 2
+  },
+  {
+    "pregunta": "¿A qué temperatura hierve el agua a nivel del mar?",
+    "imagen": "images/termometro.svg",
+    "alt": "Termómetro",
+    "opciones": ["50 °C", "90 °C", "120 °C", "100 °C"],
+    "correcta": 3
+  },
+  {
+    "pregunta": "¿Quién formuló la teoría de la relatividad?",
+    "imagen": "images/einstein.svg",
+    "alt": "Bombilla de una idea",
+    "opciones": ["Isaac Newton", "Albert Einstein", "Galileo Galilei", "Nikola Tesla"],
+    "correcta": 1
+  },
+  {
+    "pregunta": "¿Qué lenguaje se usa para dar estilo y diseño a las páginas web?",
+    "imagen": "images/css.svg",
+    "alt": "Paleta de colores",
+    "opciones": ["HTML", "SQL", "CSS", "Python"],
+    "correcta": 2
+  },
+  {
+    "pregunta": "¿Cuál es el hueso más largo del cuerpo humano?",
+    "imagen": "images/femur.svg",
+    "alt": "Pierna",
+    "opciones": ["Húmero", "Tibia", "Radio", "Fémur"],
+    "correcta": 3
+  }
+]
+
+[
+  {
+    "pregunta": "¿Cuál es el orden de los colores de la bandera de Colombia, de arriba hacia abajo?",
+    "imagen": "images/bandera.svg",
+    "alt": "Bandera tricolor",
+    "opciones": ["Rojo, azul, amarillo", "Amarillo, azul, rojo", "Azul, amarillo, rojo", "Amarillo, rojo, azul"],
+    "correcta": 1
+  },
+  {
+    "pregunta": "¿Qué planeta es conocido como el planeta rojo?",
+    "imagen": "images/marte.svg",
+    "alt": "Planeta rojo",
+    "opciones": ["Júpiter", "Venus", "Marte", "Mercurio"],
+    "correcta": 2
+  },
+  {
+    "pregunta": "¿Cuántos lados tiene un hexágono?",
+    "imagen": "images/hexagono.svg",
+    "alt": "Hexágono",
+    "opciones": ["5", "6", "7", "8"],
+    "correcta": 1
+  },
+  {
+    "pregunta": "¿Qué astro está en el centro de nuestro sistema solar?",
+    "imagen": "images/sol.svg",
+    "alt": "Sol",
+    "opciones": ["La Luna", "La Tierra", "Sirio", "El Sol"],
+    "correcta": 3
+  },
+  {
+    "pregunta": "¿Cómo se llama el satélite natural de la Tierra?",
+    "imagen": "images/luna.svg",
+    "alt": "Luna creciente",
+    "opciones": ["Fobos", "Luna", "Titán", "Europa"],
+    "correcta": 1
+  },
+  {
+    "pregunta": "¿Qué porcentaje aproximado de la superficie de la Tierra está cubierto por agua?",
+    "imagen": "images/tierra.svg",
+    "alt": "Planeta Tierra",
+    "opciones": ["30%", "50%", "71%", "95%"],
+    "correcta": 2
+  },
+  {
+    "pregunta": "¿Cuántos colores tiene el arcoíris?",
+    "imagen": "images/arcoiris.svg",
+    "alt": "Arcoíris",
+    "opciones": ["5", "6", "8", "7"],
+    "correcta": 3
+  },
+  {
+    "pregunta": "¿Cuál es la montaña más alta del mundo sobre el nivel del mar?",
+    "imagen": "images/montana.svg",
+    "alt": "Montaña nevada",
+    "opciones": ["Monte Everest", "Aconcagua", "Kilimanjaro", "Mont Blanc"],
+    "correcta": 0
+  },
+  {
+    "pregunta": "¿Cuántos minutos tiene una hora?",
+    "imagen": "images/reloj.svg",
+    "alt": "Reloj",
+    "opciones": ["100", "30", "90", "60"],
+    "correcta": 3
+  },
+  {
+    "pregunta": "¿Qué gas absorben las plantas del aire para realizar la fotosíntesis?",
+    "imagen": "images/arbol.svg",
+    "alt": "Árbol",
+    "opciones": ["Oxígeno", "Dióxido de carbono", "Nitrógeno", "Hidrógeno"],
+    "correcta": 1
+  }
+]
+
+[
+  {
+    "id": "cultura",
+    "nombre": "Cultura general",
+    "descripcion": "Colombia, planetas, formas y más",
+    "icono": "🌎",
+    "archivo": "cultura.json"
+  },
+  {
+    "id": "ciencia",
+    "nombre": "Ciencia y tecnología",
+    "descripcion": "Cuerpo humano, química y computación",
+    "icono": "🔬",
+    "archivo": "ciencia.json"
+  },
+  {
+    "id": "geografia",
+    "nombre": "Geografía e historia",
+    "descripcion": "Países, ríos, capitales y fechas",
+    "icono": "🗺️",
+    "archivo": "geografia.json"
+  }
+]
