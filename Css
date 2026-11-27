@@ -1,0 +1,318 @@
+/* ============================================
+   ESTILOS DEL QUIZ
+   ============================================ */
+
+/* Colores en un solo lugar: si quieres cambiar el tema, cambia estos valores */
+:root {
+  --color-principal: #4f46e5;
+  --color-oscuro: #3730a3;
+  --color-claro: #eef2ff;
+  --color-ok: #16a34a;
+  --color-mal: #dc2626;
+  --color-texto: #1f2937;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--color-texto);
+  background: linear-gradient(135deg, #c7d2fe, #fbcfe8);
+  min-height: 100vh;
+  padding: 20px 12px;
+}
+
+/* ---------- Encabezado y pie ---------- */
+.encabezado {
+  text-align: center;
+}
+
+.encabezado h1 {
+  margin: 0;
+  color: var(--color-oscuro);
+}
+
+.encabezado p {
+  margin: 4px 0 18px;
+  color: #4b5563;
+  font-size: 14px;
+}
+
+.pie {
+  text-align: center;
+  font-size: 13px;
+  color: #4b5563;
+  margin-top: 16px;
+}
+
+/* ---------- La caja blanca de cada pantalla ---------- */
+.caja {
+  background-color: white;
+  max-width: 560px;
+  margin: 0 auto 16px;
+  padding: 26px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Esta clase esconde cualquier elemento (así se cambia de pantalla en la SPA) */
+.oculto {
+  display: none;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+/* ---------- Mensaje de error ---------- */
+.error {
+  max-width: 560px;
+  margin: 0 auto 16px;
+  padding: 14px;
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-radius: 10px;
+  border: 1px solid #fca5a5;
+}
+
+/* ---------- Pantalla de inicio ---------- */
+.campo {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--color-principal);
+}
+
+/* Tarjeta de categoría */
+.tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 2px solid #d1d5db;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.tarjeta:hover {
+  border-color: var(--color-principal);
+}
+
+.tarjeta:has(input:checked) {
+  border-color: var(--color-principal);
+  background-color: var(--color-claro);
+}
+
+.tarjeta .icono {
+  font-size: 32px;
+}
+
+.tarjeta small {
+  color: #6b7280;
+}
+
+/* ---------- Pantalla de preguntas ---------- */
+.cabecera-quiz {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+.barra {
+  height: 10px;
+  background-color: #e5e7eb;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+#barra-progreso {
+  height: 100%;
+  width: 0%;
+  background-color: var(--color-principal);
+  transition: width 0.4s;
+}
+
+/* La imagen se ajusta sin deformarse */
+img {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: 180px;
+  object-fit: contain;
+  margin: 0 auto 16px;
+  border-radius: 12px;
+  background-color: var(--color-claro);
+}
+
+.opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 2px solid #d1d5db;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.opcion:hover {
+  border-color: var(--color-principal);
+}
+
+.opcion:has(input:checked) {
+  border-color: var(--color-principal);
+  background-color: var(--color-claro);
+}
+
+input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-principal);
+}
+
+.aviso {
+  color: var(--color-mal);
+  min-height: 20px;
+  margin: 10px 0 0;
+  text-align: center;
+}
+
+/* ---------- Botones ---------- */
+button {
+  display: block;
+  margin: 16px auto 0;
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background-color: var(--color-principal);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background-color: var(--color-oscuro);
+}
+
+button:disabled {
+  background-color: #a5b4fc;
+  cursor: not-allowed;
+}
+
+button.secundario {
+  background-color: white;
+  color: var(--color-principal);
+  border: 2px solid var(--color-principal);
+}
+
+button.secundario:hover:not(:disabled) {
+  background-color: var(--color-claro);
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.botones button {
+  margin: 16px 0 0;
+}
+
+/* ---------- Pantalla de resultado ---------- */
+#pantalla-resultado {
+  text-align: center;
+}
+
+.puntaje {
+  font-size: 60px;
+  font-weight: bold;
+  color: var(--color-principal);
+}
+
+.mensaje {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.record {
+  color: #6b7280;
+}
+
+/* Lista de revisión */
+.revision {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.revision li {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  border-left: 6px solid;
+  font-size: 15px;
+}
+
+.revision li.ok {
+  background-color: #dcfce7;
+  border-color: var(--color-ok);
+}
+
+.revision li.mal {
+  background-color: #fee2e2;
+  border-color: var(--color-mal);
+}
+
+.revision .marca {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.revision li.ok .marca {
+  color: var(--color-ok);
+}
+
+.revision li.mal .marca {
+  color: var(--color-mal);
+}
+
+/* ---------- Pantallas pequeñas (celular) ---------- */
+@media (max-width: 480px) {
+  .caja {
+    padding: 18px;
+  }
+
+  .puntaje {
+    font-size: 48px;
+  }
+}
