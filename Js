@@ -1,0 +1,311 @@
+/* ==================================================
+   QUIZ DE CULTURA GENERAL  (SPA + AJAX + JSON)
+   --------------------------------------------------
+   - SPA: hay un solo index.html. Las 3 pantallas se muestran
+     u ocultan con la clase "oculto".
+   - AJAX: las categorías y las preguntas se piden a archivos
+     JSON externos con XMLHttpRequest, sin recargar la página.
+   ================================================== */
+
+
+/* ---------- 1. VARIABLES (la memoria del programa) ---------- */
+var categorias = [];    // lista de categorías (viene de data/categorias.json)
+var categoria = null;   // la categoría que eligió la persona
+var banco = [];         // todas las preguntas de esa categoría (viene de su JSON)
+var preguntas = [];     // las mismas preguntas, mezcladas para esta partida
+var actual = 0;         // número de la pregunta que se muestra (empieza en 0)
+var puntaje = 0;        // respuestas correctas
+var respuestas = [];    // guarda cada respuesta para la revisión final
+var nombre = "";        // nombre del jugador
+var horaInicio = 0;     // momento en que empezó la partida (para medir el tiempo)
+
+
+/* ---------- 2. AJAX: función para cargar un archivo JSON ---------- */
+// url: el archivo que se pide. alExito: función que se ejecuta cuando llegan los datos.
+function cargarJSON(url, alExito) {
+  var xhr = new XMLHttpRequest();   // 1. crear la petición
+  xhr.open("GET", url);             // 2. indicar qué archivo pedir
+
+  xhr.onload = function () {        // 3. cuando llegue la respuesta...
+    if (xhr.status !== 200) {       // 200 = todo bien; 404 = no existe el archivo
+      mostrarError("No se encontró el archivo " + url + " (error " + xhr.status + ").");
+      return;
+    }
+
+    var datos;
+    try {
+      datos = JSON.parse(xhr.responseText);   // convierte el texto en datos
+    } catch (e) {
+      mostrarError("El archivo " + url + " tiene un error de formato (revisa comas y comillas).");
+      return;
+    }
+
+    ocultarError();
+    alExito(datos);                 // entrega los datos a quien los pidió
+  };
+
+  xhr.onerror = function () {       // si la petición ni siquiera pudo hacerse
+    mostrarError("No se pudo cargar " + url + ". Abre la página con un servidor local (por ejemplo Live Server).");
+  };
+
+  xhr.send();                       // 4. enviar la petición
+}
+
+
+/* ---------- 3. FUNCIONES AUXILIARES ---------- */
+
+// SPA: muestra una sola pantalla y oculta las demás
+function mostrarPantalla(id) {
+  var pantallas = document.querySelectorAll(".pantalla");
+  for (var i = 0; i < pantallas.length; i++) {
+    pantallas[i].classList.add("oculto");
+  }
+  document.getElementById(id).classList.remove("oculto");
+  window.scrollTo(0, 0);
+}
+
+function mostrarError(mensaje) {
+  var caja = document.getElementById("error");
+  caja.textContent = "⚠️ " + mensaje;
+  caja.classList.remove("oculto");
+}
+
+function ocultarError() {
+  document.getElementById("error").classList.add("oculto");
+}
+
+// Mezcla una lista (algoritmo de Fisher-Yates) sin modificar la original
+function barajar(lista) {
+  var copia = lista.slice();
+  for (var i = copia.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var temporal = copia[i];
+    copia[i] = copia[j];
+    copia[j] = temporal;
+  }
+  return copia;
+}
+
+// Récord guardado en el navegador (localStorage). try/catch por si está bloqueado.
+function leerRecord(idCategoria) {
+  try {
+    var valor = localStorage.getItem("quiz-record-" + idCategoria);
+    return valor === null ? null : Number(valor);
+  } catch (e) {
+    return null;
+  }
+}
+
+function guardarRecord(idCategoria, valor) {
+  try {
+    localStorage.setItem("quiz-record-" + idCategoria, String(valor));
+  } catch (e) {
+    // si no se puede guardar, no pasa nada
+  }
+}
+
+// Convierte segundos en un texto como "1 min 20 s"
+function formatearTiempo(segundos) {
+  var minutos = Math.floor(segundos / 60);
+  var resto = segundos % 60;
+  if (minutos === 0) {
+    return resto + " s";
+  }
+  return minutos + " min " + resto + " s";
+}
+
+
+/* ---------- 4. PANTALLA DE INICIO ---------- */
+
+// Dibuja una tarjeta con radio por cada categoría
+function dibujarCategorias(seleccionada) {
+  var html = "";
+  for (var i = 0; i < categorias.length; i++) {
+    var c = categorias[i];
+    var record = leerRecord(c.id);
+    var textoRecord = record === null ? "" : " · Récord: " + record + "/10";
+
+    html += '<label class="tarjeta">' +
+              '<input type="radio" name="categoria" value="' + i + '"' + (i === seleccionada ? " checked" : "") + '>' +
+              '<span class="icono">' + c.icono + '</span>' +
+              '<span><strong>' + c.nombre + '</strong><br>' +
+              '<small>' + c.descripcion + textoRecord + '</small></span>' +
+            '</label>';
+  }
+  document.getElementById("lista-categorias").innerHTML = html;
+}
+
+// Botón Comenzar: lee el nombre y la categoría, y pide las preguntas por AJAX
+function comenzar() {
+  nombre = document.getElementById("nombre").value.trim();
+  if (nombre === "") {
+    nombre = "Jugador";
+  }
+
+  var radio = document.querySelector('input[name="categoria"]:checked');
+  categoria = categorias[Number(radio.value)];
+
+  // Segunda petición AJAX: las preguntas de la categoría elegida
+  cargarJSON("data/" + categoria.archivo, function (datos) {
+    banco = datos;
+    iniciarPartida();
+  });
+}
+
+
+/* ---------- 5. PANTALLA DE PREGUNTAS ---------- */
+
+function iniciarPartida() {
+  preguntas = barajar(banco);   // el orden cambia en cada partida
+  actual = 0;
+  puntaje = 0;
+  respuestas = [];
+  horaInicio = Date.now();
+
+  document.getElementById("categoria-actual").textContent = categoria.icono + " " + categoria.nombre;
+  mostrarPantalla("pantalla-quiz");
+  mostrarPregunta();
+}
+
+// Escribe la pregunta número "actual" en los huecos del HTML
+function mostrarPregunta() {
+  var p = preguntas[actual];
+
+  document.getElementById("numero").textContent = "Pregunta " + (actual + 1) + " de " + preguntas.length;
+  document.getElementById("barra-progreso").style.width = (actual / preguntas.length * 100) + "%";
+  document.getElementById("imagen").src = p.imagen;
+  document.getElementById("imagen").alt = p.alt;
+  document.getElementById("pregunta").textContent = p.pregunta;
+
+  document.getElementById("op0").textContent = p.opciones[0];
+  document.getElementById("op1").textContent = p.opciones[1];
+  document.getElementById("op2").textContent = p.opciones[2];
+  document.getElementById("op3").textContent = p.opciones[3];
+
+  // desmarcar el radio de la pregunta anterior y limpiar el aviso
+  var marcado = document.querySelector('input[name="respuesta"]:checked');
+  if (marcado) {
+    marcado.checked = false;
+  }
+  document.getElementById("aviso").textContent = "";
+}
+
+// Botón Responder: guarda la respuesta y pasa a la siguiente pregunta
+function responder() {
+  var marcado = document.querySelector('input[name="respuesta"]:checked');
+
+  if (marcado === null) {
+    document.getElementById("aviso").textContent = "Selecciona una respuesta antes de continuar.";
+    return;
+  }
+
+  var p = preguntas[actual];
+  var elegida = Number(marcado.value);   // el value llega como texto, se pasa a número
+  var acerto = (elegida === p.correcta);
+
+  if (acerto) {
+    puntaje = puntaje + 1;
+  }
+
+  // guardar para la revisión del final
+  respuestas.push({
+    pregunta: p.pregunta,
+    elegida: p.opciones[elegida],
+    correcta: p.opciones[p.correcta],
+    acerto: acerto
+  });
+
+  actual = actual + 1;
+
+  if (actual < preguntas.length) {
+    mostrarPregunta();
+  } else {
+    mostrarResultado();
+  }
+}
+
+
+/* ---------- 6. PANTALLA DE RESULTADO ---------- */
+
+function mostrarResultado() {
+  var total = preguntas.length;
+  var porcentaje = Math.round(puntaje / total * 100);
+  var segundos = Math.round((Date.now() - horaInicio) / 1000);
+
+  // Título con el nombre (textContent evita que se interprete como HTML)
+  document.getElementById("titulo-resultado").textContent = "¡Buen trabajo, " + nombre + "!";
+
+  // Puntaje total, por ejemplo 7/10
+  document.getElementById("puntaje").textContent = puntaje + "/" + total;
+  document.getElementById("detalle").textContent =
+    porcentaje + "% de aciertos · Tiempo: " + formatearTiempo(segundos);
+
+  // Mensaje según el resultado
+  var mensaje;
+  if (porcentaje === 100) {
+    mensaje = "¡Perfecto! 🏆";
+  } else if (porcentaje >= 80) {
+    mensaje = "¡Excelente! 🎉";
+  } else if (porcentaje >= 60) {
+    mensaje = "¡Muy bien! 👍";
+  } else if (porcentaje >= 40) {
+    mensaje = "Puedes mejorar, ¡sigue practicando! 💪";
+  } else {
+    mensaje = "¡Inténtalo de nuevo, tú puedes! 📚";
+  }
+  document.getElementById("mensaje").textContent = mensaje;
+
+  // Récord de esta categoría
+  var anterior = leerRecord(categoria.id);
+  if (anterior === null || puntaje > anterior) {
+    guardarRecord(categoria.id, puntaje);
+    document.getElementById("record").textContent = "🏅 ¡Nuevo récord en " + categoria.nombre + "!";
+  } else {
+    document.getElementById("record").textContent = "Tu récord en " + categoria.nombre + ": " + anterior + "/" + total;
+  }
+
+  // Revisión: una línea por pregunta, verde si acertó y roja si falló
+  var html = "";
+  for (var i = 0; i < respuestas.length; i++) {
+    var r = respuestas[i];
+    if (r.acerto) {
+      html += '<li class="ok"><span class="marca">✓</span><div>' +
+                '<strong>' + (i + 1) + '. ' + r.pregunta + '</strong><br>' +
+                'Tu respuesta: ' + r.elegida +
+              '</div></li>';
+    } else {
+      html += '<li class="mal"><span class="marca">✗</span><div>' +
+                '<strong>' + (i + 1) + '. ' + r.pregunta + '</strong><br>' +
+                'Tu respuesta: ' + r.elegida + '<br>' +
+                'Correcta: ' + r.correcta +
+              '</div></li>';
+    }
+  }
+  document.getElementById("revision").innerHTML = html;
+
+  document.getElementById("barra-progreso").style.width = "100%";
+  mostrarPantalla("pantalla-resultado");
+}
+
+
+/* ---------- 7. BOTONES ---------- */
+document.getElementById("btn-comenzar").onclick = comenzar;
+document.getElementById("btn-responder").onclick = responder;
+
+// Jugar de nuevo: misma categoría, preguntas mezcladas otra vez (sin volver a pedir el JSON)
+document.getElementById("btn-reiniciar").onclick = iniciarPartida;
+
+// Cambiar categoría: vuelve al inicio y actualiza los récords mostrados
+document.getElementById("btn-categoria").onclick = function () {
+  dibujarCategorias(categorias.indexOf(categoria));
+  mostrarPantalla("pantalla-inicio");
+};
+
+
+/* ---------- 8. ARRANQUE ---------- */
+// Al abrir la página: primera petición AJAX, la lista de categorías
+cargarJSON("data/categorias.json", function (datos) {
+  categorias = datos;
+  dibujarCategorias(0);
+  document.getElementById("btn-comenzar").disabled = false;
+});
