@@ -1,2 +1,2 @@
-# Quiz-
-Un quiz de preguntas y respuestas sobre cultura general, ciencia y tecnología o sobre geografía y historia
+# Origen Academy-
+Una página informativa para Origen Academy, academia de belleza con sedes en Yopal, Tunja y Palmira. Muestra los programas con sus precios, un cotizador de promociones, un buscador de la sede más cercana y un formulario para que la academia contacte a los interesados. La matrícula y el pago se hacen presenciales, como la academia trabaja hoy. Incluye un panel donde la academia ve las solicitudes.
