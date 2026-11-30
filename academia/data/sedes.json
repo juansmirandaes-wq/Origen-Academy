@@ -1,0 +1,32 @@
+[
+	{
+		"ciudad": "Yopal",
+		"departamento": "Casanare",
+		"direccion": "Calle 11 # 25-24, segundo piso",
+		"telefono": "320 385 1122",
+		"whatsapp": "573203851122",
+		"horario": "Lunes a viernes 8:00 a. m. a 5:30 p. m. · Sábados 7:00 a. m. a 1:00 p. m.",
+		"lat": 5.3378,
+		"lng": -72.3959
+	},
+	{
+		"ciudad": "Tunja",
+		"departamento": "Boyacá",
+		"direccion": "Calle 17 # 12-44",
+		"telefono": "321 330 9712",
+		"whatsapp": "573213309712",
+		"horario": "Consultar horario con la sede",
+		"lat": 5.5352,
+		"lng": -73.3628
+	},
+	{
+		"ciudad": "Palmira",
+		"departamento": "Valle del Cauca",
+		"direccion": "Carrera 28 # 31-41, segundo piso",
+		"telefono": "318 775 1250",
+		"whatsapp": "573187751250",
+		"horario": "Consultar horario con la sede",
+		"lat": 3.5394,
+		"lng": -76.3036
+	}
+]

@@ -1,0 +1,142 @@
+<!Doctype html>
+<html lang='es-CO'>
+<head>
+	<meta charset='utf-8'/>
+	<meta name='viewport' content='width=device-width, initial-scale=1'>
+	<title>::Origen Academy::</title>
+	<link rel="icon" href="img/logo.png" type="image/png">
+	<link href="css/estilo.css" rel="stylesheet" type="text/css">
+	<script src="js/funciones.js"></script>
+</head>
+<body>
+
+	<!-- ENCABEZADO -->
+	<div class="encabezado">
+		<a href="#inicio" class="marca">
+			<img src="img/logo.png" alt="Logo Origen Academy">
+			<span>ORIGEN <b>Academy</b></span>
+		</a>
+		<div class="menu">
+			<a href="#programas">Programas</a>
+			<a href="#promociones">Promociones</a>
+			<a href="#novedades">Novedades</a>
+			<a href="#sedes">Sedes</a>
+			<a href="#contacto" class="menu-boton">Quiero información</a>
+		</div>
+	</div>
+
+	<!-- PORTADA -->
+	<div class="portada" id="inicio">
+		<div class="portada-texto">
+			<p class="etiqueta-roja">Matrículas abiertas</p>
+			<h1>Da el siguiente paso<br>hacia <span class="rojo">tu futuro</span></h1>
+			<p>Más que una academia, somos un lugar donde nacen sueños y se construyen oportunidades reales.</p>
+			<div class="portada-botones">
+				<a href="#programas" class="boton">Ver programas</a>
+				<a href="#sedes" class="boton boton-borde">Encontrar mi sede</a>
+			</div>
+		</div>
+		<img src="img/matriculas.jpg" alt="Matrículas abiertas Origen Academy" class="portada-imagen">
+	</div>
+
+	<!-- CIFRAS -->
+	<div class="cifras">
+		<div><b>4</b><span>programas técnicos</span></div>
+		<div><b>3</b><span>sedes en Colombia</span></div>
+		<div><b>100 %</b><span>formación práctica</span></div>
+		<div><b>✓</b><span>Avalados por la Secretaría de Educación de Yopal</span></div>
+		<div><a href="https://siet.mineducacion.gov.co/consultasiet/institucion/index.jsp?codigo=6622" target="_blank"><b>✓</b><span>Verifica nuestra legalidad (SIET)</span></a></div>
+	</div>
+
+	<!-- PROGRAMAS: llegan por AJAX desde data/programas.json -->
+	<div class="seccion" id="programas">
+		<h2>Nuestros programas</h2>
+		<p class="subtitulo">Técnicos laborales y cursos cortos para empezar a trabajar en el mundo de la belleza.</p>
+
+		<div class="filtros">
+			<button class="filtro activo" onclick="filtrar('todos', this)">Todos</button>
+			<button class="filtro" onclick="filtrar('tecnico', this)">Técnicos</button>
+			<button class="filtro" onclick="filtrar('corto', this)">Cursos cortos</button>
+		</div>
+
+		<div class="rejilla" id="listaProgramas"></div>
+	</div>
+
+	<!-- COTIZADOR DE PROMOCIONES: reglas desde data/promociones.json -->
+	<div class="seccion oscura" id="promociones">
+		<h2>Arma tu plan y ahorra</h2>
+		<p class="subtitulo" id="textoPromos"></p>
+
+		<div class="cotizador">
+			<div id="listaCotizar"></div>
+			<div class="resumen" id="resumen">
+				<p>Selecciona uno o más programas para ver tu inversión.</p>
+			</div>
+		</div>
+	</div>
+
+	<!-- SEDES Y SEDE MÁS CERCANA: data/sedes.json + data/ciudades.json -->
+	<div class="seccion" id="sedes">
+		<h2>¿Cuál es tu sede más cercana?</h2>
+		<p class="subtitulo">Usa tu ubicación o escoge tu ciudad.</p>
+
+		<div class="buscar-sede">
+			<button class="boton" onclick="usarUbicacion()">📍 Usar mi ubicación</button>
+			<span>o</span>
+			<select id="ciudad" class="campo" onchange="elegirCiudad()"></select>
+		</div>
+		<div id="sedeCercana"></div>
+
+		<div class="rejilla rejilla-sedes" id="listaSedes"></div>
+	</div>
+
+	<!-- NOVEDADES: llegan por AJAX desde data/novedades.json -->
+	<div class="seccion" id="novedades">
+		<h2>Novedades</h2>
+		<p class="subtitulo">Lo que está pasando en Origen Academy.</p>
+		<div class="rejilla rejilla-novedades" id="listaNovedades"></div>
+	</div>
+
+	<!-- FAMILIA ORIGEN -->
+	<div class="familia">
+		<img src="img/familia.jpg" alt="Estudiantes e instructores de Origen Academy">
+		<div class="familia-texto">
+			<h2>Somos una familia</h2>
+			<p>Nos llena de orgullo ver cómo cada estudiante crece, aprende y se prepara para ejercer una profesión con pasión. Gracias a nuestros instructores y estudiantes por creer en el poder de la educación.</p>
+		</div>
+	</div>
+
+	<!-- SOLICITUD DE INFORMACIÓN: se envía con AJAX a php/guardar.php -->
+	<div class="seccion oscura" id="contacto">
+		<h2>¿Quieres más información?</h2>
+		<p class="subtitulo">Déjanos tus datos y un asesor de tu sede te contacta. La matrícula se hace de forma presencial.</p>
+
+		<div class="formulario">
+			<input type="text" id="nombre" class="campo" placeholder="Nombre completo">
+			<input type="tel" id="telefono" class="campo" placeholder="Teléfono o WhatsApp">
+			<select id="sede" class="campo"></select>
+			<select id="programa" class="campo"></select>
+			<select id="horario" class="campo">
+				<option value="">¿Cuándo te llamamos?</option>
+				<option>Mañana</option>
+				<option>Tarde</option>
+				<option>Noche</option>
+			</select>
+			<button class="boton" onclick="enviarSolicitud()">Solicitar información</button>
+			<div id="mensaje"></div>
+		</div>
+	</div>
+
+	<!-- PIE DE PÁGINA -->
+	<div class="pie">
+		<img src="img/logo.png" alt="Origen Academy" width="60">
+		<p>Origen Academy · Academia de belleza · Yopal · Tunja · Palmira</p>
+		<p class="nota">Precios y promociones de referencia para esta propuesta. Confirmar valores con la academia.</p>
+		<p class="nota">Proyecto final · Desarrollo Web · Unitrópico · 2026</p>
+	</div>
+
+	<!-- BOTÓN FLOTANTE DE WHATSAPP -->
+	<a href="https://wa.me/573203851122" target="_blank" class="whatsapp" title="Escríbenos por WhatsApp">💬</a>
+
+</body>
+</html>

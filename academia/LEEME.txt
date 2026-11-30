@@ -1,0 +1,33 @@
+ORIGEN ACADEMY - PROYECTO FINAL DESARROLLO WEB
+
+COMO CORRERLO
+1. Reemplazar la carpeta  C:\xampp\htdocs\academia  por esta.
+2. XAMPP: Start a Apache y a MySQL.
+3. localhost/phpmyadmin -> pestana SQL -> pegar sql/academia.sql -> Continuar
+   (crea la tabla "solicitudes"; si ya existe no pasa nada).
+4. Pagina publica:        http://localhost/academia/
+   Panel de la academia:  http://localhost/academia/panel.html
+
+NUNCA abrir con doble clic (file:///): sin servidor no carga AJAX ni corre PHP.
+
+ESTRUCTURA
+academia/
+  index.html            pagina publica
+  panel.html            panel para la academia (ver solicitudes)
+  css/estilo.css        diseno (paleta del logo: negro, rojo, blanco)
+  js/funciones.js       logica de la pagina publica + AJAX
+  js/panel.js           logica del panel + AJAX
+  data/programas.json   programas, precios, temas
+  data/sedes.json       sedes con direccion, telefono y coordenadas
+  data/ciudades.json    ciudades para buscar la sede mas cercana
+  data/promociones.json reglas de descuento
+  php/conexion.php      abre la conexion a MySQL
+  php/guardar.php       guarda una solicitud de informacion
+  php/listar.php        devuelve las solicitudes (para el panel)
+  sql/academia.sql      crea la base de datos y la tabla
+  img/                  logo, fotos e iconos
+
+ANTES DE MOSTRARLA A LA ACADEMIA
+- Los precios, duraciones y descuentos son DE REFERENCIA: cambiarlos en data/programas.json
+  y data/promociones.json por los reales.
+- Confirmar horarios de Tunja y Palmira en data/sedes.json.

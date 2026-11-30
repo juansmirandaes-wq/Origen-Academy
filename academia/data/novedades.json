@@ -1,0 +1,27 @@
+[
+	{
+		"titulo": "Servicios gratuitos a la comunidad",
+		"texto": "Corte de cabello para damas, caballeros y niños, y trenzas y peinados infantiles: gratis. Manicure y pedicure: solo pagas el kit de bioseguridad. Atienden nuestros estudiantes, guiados por sus instructores. Sede Yopal.",
+		"imagen": "img/servicios.jpg"
+	},
+	{
+		"titulo": "Horarios del corte gratis",
+		"texto": "Lunes a viernes de 8:00 a 10:30 a. m. y de 2:00 a 4:30 p. m. · Sábados de 7:00 a. m. a 12:00 m. Calle 11 # 25-24, segundo piso, Yopal.",
+		"imagen": "img/corte-gratis.jpg"
+	},
+	{
+		"titulo": "Trabajo de nuestras estudiantes",
+		"texto": "Diseño en técnica Press On hecho por una estudiante de la jornada sabatina del Técnico en Cuidado Estético de Manos y Pies.",
+		"imagen": "img/unas-estudiante.jpg"
+	},
+	{
+		"titulo": "Módulo de Maquillaje Profesional",
+		"texto": "2 meses, clases 100 % presenciales y grupos de solo 10 personas para una formación personalizada. Ideal desde cero o para perfeccionarte.",
+		"imagen": "img/maquillaje-modulo.jpg"
+	},
+	{
+		"titulo": "¿No sabes qué estudiar en 2026?",
+		"texto": "Programas técnicos avalados por la Secretaría de Educación de Yopal, con práctica real desde el inicio. Cupos limitados.",
+		"imagen": "img/que-estudiar.jpg"
+	}
+]

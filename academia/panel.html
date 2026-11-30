@@ -1,0 +1,38 @@
+<!Doctype html>
+<html lang='es-CO'>
+<head>
+	<meta charset='utf-8'/>
+	<meta name='viewport' content='width=device-width, initial-scale=1'>
+	<title>::Panel Origen Academy::</title>
+	<link rel="icon" href="img/logo.png" type="image/png">
+	<link href="css/estilo.css" rel="stylesheet" type="text/css">
+	<script src="js/panel.js"></script>
+</head>
+<body>
+
+	<div class="encabezado">
+		<a href="index.html" class="marca">
+			<img src="img/logo.png" alt="Logo Origen Academy">
+			<span>ORIGEN <b>Panel de la academia</b></span>
+		</a>
+		<div class="menu">
+			<a href="index.html">Volver a la página</a>
+		</div>
+	</div>
+
+	<div class="seccion">
+		<h2>Solicitudes de información</h2>
+		<p class="subtitulo">Personas que pidieron que las contacten. En una versión publicada, esta página se protege con usuario y contraseña.</p>
+
+		<div class="filtros">
+			<button class="filtro activo" onclick="filtrarSede('todas', this)">Todas</button>
+			<button class="filtro" onclick="filtrarSede('Yopal', this)">Yopal</button>
+			<button class="filtro" onclick="filtrarSede('Tunja', this)">Tunja</button>
+			<button class="filtro" onclick="filtrarSede('Palmira', this)">Palmira</button>
+		</div>
+
+		<div id="listaSolicitudes"></div>
+	</div>
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+[
+	{ "minimo": 2, "descuento": 10, "texto": "Lleva 2 programas y ahorra el 10 %" },
+	{ "minimo": 3, "descuento": 15, "texto": "Lleva 3 o más programas y ahorra el 15 %" }
+]

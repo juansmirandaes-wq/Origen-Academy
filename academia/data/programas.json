@@ -1,0 +1,72 @@
+[
+	{
+		"id": 1,
+		"nombre": "Técnico en Peluquería",
+		"tipo": "tecnico",
+		"duracion": "12 meses",
+		"precio": 3600000,
+		"icono": "img/peluqueria.svg",
+		"descripcion": "Formación completa para trabajar en salón: corte, color, peinados y tratamientos.",
+		"aprendes": ["Corte de cabello para dama", "Colorimetría y tinturas", "Peinados y cepillados", "Tratamientos capilares", "Atención al cliente en salón"]
+	},
+	{
+		"id": 2,
+		"nombre": "Técnico en Cuidado Estético Facial y Capilar",
+		"tipo": "tecnico",
+		"duracion": "12 meses",
+		"precio": 3600000,
+		"icono": "img/facial.svg",
+		"descripcion": "Aprende a cuidar la piel del rostro y la salud del cabello con protocolos profesionales.",
+		"aprendes": ["Tipos de piel", "Limpieza facial profunda", "Exfoliación y mascarillas", "Diagnóstico capilar", "Bioseguridad"]
+	},
+	{
+		"id": 3,
+		"nombre": "Técnico en Cuidado Estético de Manos y Pies",
+		"tipo": "tecnico",
+		"duracion": "12 meses",
+		"precio": 3200000,
+		"icono": "img/unas.svg",
+		"descripcion": "Manicure, pedicure y uñas con técnicas modernas y normas de higiene.",
+		"aprendes": ["Manicure y pedicure", "Esmaltado semipermanente", "Uñas acrílicas", "Decoración y nail art", "Higiene y bioseguridad"]
+	},
+	{
+		"id": 4,
+		"nombre": "Técnico en Corte de Cabello y Barbería",
+		"tipo": "tecnico",
+		"duracion": "12 meses",
+		"precio": 3400000,
+		"icono": "img/barberia.svg",
+		"descripcion": "Domina la máquina, la tijera y la navaja para trabajar o abrir tu propia barbería.",
+		"aprendes": ["Cortes clásicos y modernos", "Degradados (fade)", "Perfilado de barba", "Diseños con navaja", "Manejo del negocio"]
+	},
+	{
+		"id": 5,
+		"nombre": "Curso corto: Corte para Dama",
+		"tipo": "corto",
+		"duracion": "6 semanas",
+		"precio": 450000,
+		"icono": "img/tijera.svg",
+		"descripcion": "Cortes base y de tendencia para cabello femenino.",
+		"aprendes": ["Cortes en capas", "Bob y melena", "Flequillos", "Acabados"]
+	},
+	{
+		"id": 6,
+		"nombre": "Curso corto: Corte para Caballero",
+		"tipo": "corto",
+		"duracion": "6 semanas",
+		"precio": 450000,
+		"icono": "img/barberia.svg",
+		"descripcion": "Cortes masculinos clásicos y degradados básicos.",
+		"aprendes": ["Corte con máquina", "Corte con tijera", "Degradado básico", "Perfilado"]
+	},
+	{
+		"id": 7,
+		"nombre": "Curso corto: Maquillaje Profesional",
+		"tipo": "corto",
+		"duracion": "2 meses",
+		"precio": 550000,
+		"icono": "img/maquillaje.svg",
+		"descripcion": "Clases 100 % presenciales en grupos de solo 10 personas. Desde cero o para perfeccionarte.",
+		"aprendes": ["Preparación de la piel", "Teoría del color", "Maquillaje de día y noche", "Maquillaje para eventos"]
+	}
+]
