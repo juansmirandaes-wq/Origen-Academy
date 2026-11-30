@@ -1,88 +1,142 @@
-<!DOCTYPE html>
-<html lang="es">
+<!Doctype html>
+<html lang='es-CO'>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quiz de Cultura General</title>
-  <link rel="stylesheet" href="css/styles.css">
+	<meta charset='utf-8'/>
+	<meta name='viewport' content='width=device-width, initial-scale=1'>
+	<title>::Origen Academy::</title>
+	<link rel="icon" href="img/logo.png" type="image/png">
+	<link href="css/estilo.css" rel="stylesheet" type="text/css">
+	<script src="js/funciones.js"></script>
 </head>
 <body>
 
-  <header class="encabezado">
-    <h1>🧠 Quiz de Cultura General</h1>
-    <p>Single Page Application · AJAX · JSON</p>
-  </header>
+	<!-- ENCABEZADO -->
+	<div class="encabezado">
+		<a href="#inicio" class="marca">
+			<img src="img/logo.png" alt="Logo Origen Academy">
+			<span>ORIGEN <b>Academy</b></span>
+		</a>
+		<div class="menu">
+			<a href="#programas">Programas</a>
+			<a href="#promociones">Promociones</a>
+			<a href="#novedades">Novedades</a>
+			<a href="#sedes">Sedes</a>
+			<a href="#contacto" class="menu-boton">Quiero información</a>
+		</div>
+	</div>
 
-  <main>
+	<!-- PORTADA -->
+	<div class="portada" id="inicio">
+		<div class="portada-texto">
+			<p class="etiqueta-roja">Matrículas abiertas</p>
+			<h1>Da el siguiente paso<br>hacia <span class="rojo">tu futuro</span></h1>
+			<p>Más que una academia, somos un lugar donde nacen sueños y se construyen oportunidades reales.</p>
+			<div class="portada-botones">
+				<a href="#programas" class="boton">Ver programas</a>
+				<a href="#sedes" class="boton boton-borde">Encontrar mi sede</a>
+			</div>
+		</div>
+		<img src="img/matriculas.jpg" alt="Matrículas abiertas Origen Academy" class="portada-imagen">
+	</div>
 
-    <!-- Mensaje de error (se muestra solo si algo falla al cargar los archivos) -->
-    <div id="error" class="error oculto" role="alert"></div>
+	<!-- CIFRAS -->
+	<div class="cifras">
+		<div><b>4</b><span>programas técnicos</span></div>
+		<div><b>3</b><span>sedes en Colombia</span></div>
+		<div><b>100 %</b><span>formación práctica</span></div>
+		<div><b>✓</b><span>Avalados por la Secretaría de Educación de Yopal</span></div>
+		<div><a href="https://siet.mineducacion.gov.co/consultasiet/institucion/index.jsp?codigo=6622" target="_blank"><b>✓</b><span>Verifica nuestra legalidad (SIET)</span></a></div>
+	</div>
 
-    <!-- ========== PANTALLA 1: INICIO ========== -->
-    <section id="pantalla-inicio" class="caja pantalla">
-      <h2>¡Bienvenido!</h2>
-      <p>Escribe tu nombre, elige una categoría y responde 10 preguntas.</p>
+	<!-- PROGRAMAS: llegan por AJAX desde data/programas.json -->
+	<div class="seccion" id="programas">
+		<h2>Nuestros programas</h2>
+		<p class="subtitulo">Técnicos laborales y cursos cortos para empezar a trabajar en el mundo de la belleza.</p>
 
-      <label class="campo" for="nombre">Tu nombre</label>
-      <input type="text" id="nombre" maxlength="20" placeholder="Ej: Juan">
+		<div class="filtros">
+			<button class="filtro activo" onclick="filtrar('todos', this)">Todos</button>
+			<button class="filtro" onclick="filtrar('tecnico', this)">Técnicos</button>
+			<button class="filtro" onclick="filtrar('corto', this)">Cursos cortos</button>
+		</div>
 
-      <h3>Elige una categoría</h3>
-      <!-- Las categorías las dibuja JavaScript con los datos de data/categorias.json -->
-      <div id="lista-categorias">
-        <p>Cargando categorías...</p>
-      </div>
+		<div class="rejilla" id="listaProgramas"></div>
+	</div>
 
-      <button id="btn-comenzar" disabled>Comenzar</button>
-    </section>
+	<!-- COTIZADOR DE PROMOCIONES: reglas desde data/promociones.json -->
+	<div class="seccion oscura" id="promociones">
+		<h2>Arma tu plan y ahorra</h2>
+		<p class="subtitulo" id="textoPromos"></p>
 
-    <!-- ========== PANTALLA 2: PREGUNTAS (oculta al inicio) ========== -->
-    <section id="pantalla-quiz" class="caja pantalla oculto">
-      <div class="cabecera-quiz">
-        <span id="categoria-actual"></span>
-        <span id="numero"></span>
-      </div>
+		<div class="cotizador">
+			<div id="listaCotizar"></div>
+			<div class="resumen" id="resumen">
+				<p>Selecciona uno o más programas para ver tu inversión.</p>
+			</div>
+		</div>
+	</div>
 
-      <!-- Barra de progreso -->
-      <div class="barra"><div id="barra-progreso"></div></div>
+	<!-- SEDES Y SEDE MÁS CERCANA: data/sedes.json + data/ciudades.json -->
+	<div class="seccion" id="sedes">
+		<h2>¿Cuál es tu sede más cercana?</h2>
+		<p class="subtitulo">Usa tu ubicación o escoge tu ciudad.</p>
 
-      <img id="imagen" src="" alt="Imagen de la pregunta">
-      <h2 id="pregunta"></h2>
+		<div class="buscar-sede">
+			<button class="boton" onclick="usarUbicacion()">📍 Usar mi ubicación</button>
+			<span>o</span>
+			<select id="ciudad" class="campo" onchange="elegirCiudad()"></select>
+		</div>
+		<div id="sedeCercana"></div>
 
-      <!-- Las 4 opciones. Todos los radios tienen el mismo name: solo se puede marcar uno -->
-      <div class="opciones">
-        <label class="opcion"><input type="radio" name="respuesta" value="0"><span id="op0"></span></label>
-        <label class="opcion"><input type="radio" name="respuesta" value="1"><span id="op1"></span></label>
-        <label class="opcion"><input type="radio" name="respuesta" value="2"><span id="op2"></span></label>
-        <label class="opcion"><input type="radio" name="respuesta" value="3"><span id="op3"></span></label>
-      </div>
+		<div class="rejilla rejilla-sedes" id="listaSedes"></div>
+	</div>
 
-      <p id="aviso" class="aviso"></p>
-      <button id="btn-responder">Responder</button>
-    </section>
+	<!-- NOVEDADES: llegan por AJAX desde data/novedades.json -->
+	<div class="seccion" id="novedades">
+		<h2>Novedades</h2>
+		<p class="subtitulo">Lo que está pasando en Origen Academy.</p>
+		<div class="rejilla rejilla-novedades" id="listaNovedades"></div>
+	</div>
 
-    <!-- ========== PANTALLA 3: RESULTADO (oculta al inicio) ========== -->
-    <section id="pantalla-resultado" class="caja pantalla oculto">
-      <h2 id="titulo-resultado"></h2>
-      <div id="puntaje" class="puntaje"></div>
-      <p id="detalle"></p>
-      <p id="mensaje" class="mensaje"></p>
-      <p id="record" class="record"></p>
+	<!-- FAMILIA ORIGEN -->
+	<div class="familia">
+		<img src="img/familia.jpg" alt="Estudiantes e instructores de Origen Academy">
+		<div class="familia-texto">
+			<h2>Somos una familia</h2>
+			<p>Nos llena de orgullo ver cómo cada estudiante crece, aprende y se prepara para ejercer una profesión con pasión. Gracias a nuestros instructores y estudiantes por creer en el poder de la educación.</p>
+		</div>
+	</div>
 
-      <h3>Revisión de tus respuestas</h3>
-      <ol id="revision" class="revision"></ol>
+	<!-- SOLICITUD DE INFORMACIÓN: se envía con AJAX a php/guardar.php -->
+	<div class="seccion oscura" id="contacto">
+		<h2>¿Quieres más información?</h2>
+		<p class="subtitulo">Déjanos tus datos y un asesor de tu sede te contacta. La matrícula se hace de forma presencial.</p>
 
-      <div class="botones">
-        <button id="btn-reiniciar">Jugar de nuevo</button>
-        <button id="btn-categoria" class="secundario">Cambiar categoría</button>
-      </div>
-    </section>
+		<div class="formulario">
+			<input type="text" id="nombre" class="campo" placeholder="Nombre completo">
+			<input type="tel" id="telefono" class="campo" placeholder="Teléfono o WhatsApp">
+			<select id="sede" class="campo"></select>
+			<select id="programa" class="campo"></select>
+			<select id="horario" class="campo">
+				<option value="">¿Cuándo te llamamos?</option>
+				<option>Mañana</option>
+				<option>Tarde</option>
+				<option>Noche</option>
+			</select>
+			<button class="boton" onclick="enviarSolicitud()">Solicitar información</button>
+			<div id="mensaje"></div>
+		</div>
+	</div>
 
-  </main>
+	<!-- PIE DE PÁGINA -->
+	<div class="pie">
+		<img src="img/logo.png" alt="Origen Academy" width="60">
+		<p>Origen Academy · Academia de belleza · Yopal · Tunja · Palmira</p>
+		<p class="nota">Precios y promociones de referencia para esta propuesta. Confirmar valores con la academia.</p>
+		<p class="nota">Proyecto final · Desarrollo Web · Unitrópico · 2026</p>
+	</div>
 
-  <footer class="pie">
-    <p>HTML5 · CSS3 · JavaScript</p>
-  </footer>
+	<!-- BOTÓN FLOTANTE DE WHATSAPP -->
+	<a href="https://wa.me/573203851122" target="_blank" class="whatsapp" title="Escríbenos por WhatsApp">💬</a>
 
-  <script src="js/app.js"></script>
 </body>
 </html>
