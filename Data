@@ -1,242 +1,177 @@
 [
-  {
-    "pregunta": "¿Cuál es la capital de Colombia?",
-    "imagen": "images/bogota.svg",
-    "alt": "Edificios de una ciudad",
-    "opciones": ["Medellín", "Bogotá", "Cali", "Cartagena"],
-    "correcta": 1
-  },
-  {
-    "pregunta": "¿Cuál es el río más caudaloso del mundo?",
-    "imagen": "images/amazonas.svg",
-    "alt": "Ola de agua",
-    "opciones": ["Nilo", "Misisipi", "Amazonas", "Danubio"],
-    "correcta": 2
-  },
-  {
-    "pregunta": "¿En qué continente se encuentra Egipto?",
-    "imagen": "images/egipto.svg",
-    "alt": "Camello",
-    "opciones": ["África", "Asia", "Europa", "Oceanía"],
-    "correcta": 0
-  },
-  {
-    "pregunta": "¿Cuál es el océano más grande del planeta?",
-    "imagen": "images/oceano.svg",
-    "alt": "Barco en el mar",
-    "opciones": ["Atlántico", "Índico", "Ártico", "Pacífico"],
-    "correcta": 3
-  },
-  {
-    "pregunta": "¿En qué año llegó Cristóbal Colón a América?",
-    "imagen": "images/colon.svg",
-    "alt": "Velero",
-    "opciones": ["1492", "1519", "1810", "1776"],
-    "correcta": 0
-  },
-  {
-    "pregunta": "¿En qué año fue el Grito de Independencia de Colombia (20 de julio)?",
-    "imagen": "images/independencia.svg",
-    "alt": "Campana",
-    "opciones": ["1819", "1821", "1810", "1830"],
-    "correcta": 2
-  },
-  {
-    "pregunta": "¿Cuál es el país más grande del mundo por superficie?",
-    "imagen": "images/rusia.svg",
-    "alt": "Mapa del mundo",
-    "opciones": ["Canadá", "China", "Estados Unidos", "Rusia"],
-    "correcta": 3
-  },
-  {
-    "pregunta": "¿Qué cordillera recorre América del Sur de norte a sur?",
-    "imagen": "images/andes.svg",
-    "alt": "Montañas",
-    "opciones": ["Los Alpes", "Los Andes", "El Himalaya", "Las Rocosas"],
-    "correcta": 1
-  },
-  {
-    "pregunta": "¿Cuál es la capital de Japón?",
-    "imagen": "images/tokio.svg",
-    "alt": "Torre de Tokio",
-    "opciones": ["Pekín", "Seúl", "Tokio", "Bangkok"],
-    "correcta": 2
-  },
-  {
-    "pregunta": "¿Cuál es el desierto cálido más grande del mundo?",
-    "imagen": "images/sahara.svg",
-    "alt": "Desierto",
-    "opciones": ["Gobi", "Atacama", "Kalahari", "Sahara"],
-    "correcta": 3
-  }
+	{ "nombre": "Bogotá", "lat": 4.7110, "lng": -74.0721 },
+	{ "nombre": "Medellín", "lat": 6.2442, "lng": -75.5812 },
+	{ "nombre": "Cali", "lat": 3.4516, "lng": -76.5320 },
+	{ "nombre": "Barranquilla", "lat": 10.9685, "lng": -74.7813 },
+	{ "nombre": "Bucaramanga", "lat": 7.1193, "lng": -73.1227 },
+	{ "nombre": "Villavicencio", "lat": 4.1420, "lng": -73.6266 },
+	{ "nombre": "Yopal", "lat": 5.3378, "lng": -72.3959 },
+	{ "nombre": "Aguazul", "lat": 5.1729, "lng": -72.5547 },
+	{ "nombre": "Villanueva", "lat": 4.6106, "lng": -72.9289 },
+	{ "nombre": "Paz de Ariporo", "lat": 5.8810, "lng": -71.8920 },
+	{ "nombre": "Tunja", "lat": 5.5352, "lng": -73.3678 },
+	{ "nombre": "Sogamoso", "lat": 5.7145, "lng": -72.9339 },
+	{ "nombre": "Duitama", "lat": 5.8269, "lng": -73.0336 },
+	{ "nombre": "Chiquinquirá", "lat": 5.6188, "lng": -73.8198 },
+	{ "nombre": "Palmira", "lat": 3.5394, "lng": -76.3036 },
+	{ "nombre": "Buga", "lat": 3.9009, "lng": -76.2978 },
+	{ "nombre": "Tuluá", "lat": 4.0847, "lng": -76.1954 },
+	{ "nombre": "Pereira", "lat": 4.8133, "lng": -75.6961 },
+	{ "nombre": "Ibagué", "lat": 4.4389, "lng": -75.2322 },
+	{ "nombre": "Neiva", "lat": 2.9273, "lng": -75.2819 }
 ]
 
-[
-  {
-    "pregunta": "¿Cuál es el símbolo químico del oro?",
-    "imagen": "images/oro.svg",
-    "alt": "Medalla de oro",
-    "opciones": ["Ag", "Au", "Fe", "Go"],
-    "correcta": 1
-  },
-  {
-    "pregunta": "¿Qué órgano bombea la sangre por todo el cuerpo?",
-    "imagen": "images/corazon.svg",
-    "alt": "Corazón",
-    "opciones": ["Pulmón", "Hígado", "Corazón", "Riñón"],
-    "correcta": 2
-  },
-  {
-    "pregunta": "¿Cuántos huesos tiene aproximadamente el cuerpo de un adulto?",
-    "imagen": "images/huesos.svg",
-    "alt": "Hueso",
-    "opciones": ["106", "306", "412", "206"],
-    "correcta": 3
-  },
-  {
-    "pregunta": "¿Qué gas necesitamos respirar para vivir?",
-    "imagen": "images/oxigeno.svg",
-    "alt": "Aire",
-    "opciones": ["Oxígeno", "Nitrógeno", "Helio", "Dióxido de carbono"],
-    "correcta": 0
-  },
-  {
-    "pregunta": "¿Cuál es el planeta más grande del sistema solar?",
-    "imagen": "images/jupiter.svg",
-    "alt": "Planeta con anillos",
-    "opciones": ["Saturno", "Júpiter", "Neptuno", "Tierra"],
-    "correcta": 1
-  },
-  {
-    "pregunta": "¿Qué significa la sigla CPU en un computador?",
-    "imagen": "images/cpu.svg",
-    "alt": "Computador portátil",
-    "opciones": ["Computadora Personal Universal", "Control Principal de Usuario", "Unidad Central de Procesamiento", "Centro de Programas Unidos"],
-    "correcta": 2
-  },
-  {
-    "pregunta": "¿A qué temperatura hierve el agua a nivel del mar?",
-    "imagen": "images/termometro.svg",
-    "alt": "Termómetro",
-    "opciones": ["50 °C", "90 °C", "120 °C", "100 °C"],
-    "correcta": 3
-  },
-  {
-    "pregunta": "¿Quién formuló la teoría de la relatividad?",
-    "imagen": "images/einstein.svg",
-    "alt": "Bombilla de una idea",
-    "opciones": ["Isaac Newton", "Albert Einstein", "Galileo Galilei", "Nikola Tesla"],
-    "correcta": 1
-  },
-  {
-    "pregunta": "¿Qué lenguaje se usa para dar estilo y diseño a las páginas web?",
-    "imagen": "images/css.svg",
-    "alt": "Paleta de colores",
-    "opciones": ["HTML", "SQL", "CSS", "Python"],
-    "correcta": 2
-  },
-  {
-    "pregunta": "¿Cuál es el hueso más largo del cuerpo humano?",
-    "imagen": "images/femur.svg",
-    "alt": "Pierna",
-    "opciones": ["Húmero", "Tibia", "Radio", "Fémur"],
-    "correcta": 3
-  }
-]
+
+
 
 [
-  {
-    "pregunta": "¿Cuál es el orden de los colores de la bandera de Colombia, de arriba hacia abajo?",
-    "imagen": "images/bandera.svg",
-    "alt": "Bandera tricolor",
-    "opciones": ["Rojo, azul, amarillo", "Amarillo, azul, rojo", "Azul, amarillo, rojo", "Amarillo, rojo, azul"],
-    "correcta": 1
-  },
-  {
-    "pregunta": "¿Qué planeta es conocido como el planeta rojo?",
-    "imagen": "images/marte.svg",
-    "alt": "Planeta rojo",
-    "opciones": ["Júpiter", "Venus", "Marte", "Mercurio"],
-    "correcta": 2
-  },
-  {
-    "pregunta": "¿Cuántos lados tiene un hexágono?",
-    "imagen": "images/hexagono.svg",
-    "alt": "Hexágono",
-    "opciones": ["5", "6", "7", "8"],
-    "correcta": 1
-  },
-  {
-    "pregunta": "¿Qué astro está en el centro de nuestro sistema solar?",
-    "imagen": "images/sol.svg",
-    "alt": "Sol",
-    "opciones": ["La Luna", "La Tierra", "Sirio", "El Sol"],
-    "correcta": 3
-  },
-  {
-    "pregunta": "¿Cómo se llama el satélite natural de la Tierra?",
-    "imagen": "images/luna.svg",
-    "alt": "Luna creciente",
-    "opciones": ["Fobos", "Luna", "Titán", "Europa"],
-    "correcta": 1
-  },
-  {
-    "pregunta": "¿Qué porcentaje aproximado de la superficie de la Tierra está cubierto por agua?",
-    "imagen": "images/tierra.svg",
-    "alt": "Planeta Tierra",
-    "opciones": ["30%", "50%", "71%", "95%"],
-    "correcta": 2
-  },
-  {
-    "pregunta": "¿Cuántos colores tiene el arcoíris?",
-    "imagen": "images/arcoiris.svg",
-    "alt": "Arcoíris",
-    "opciones": ["5", "6", "8", "7"],
-    "correcta": 3
-  },
-  {
-    "pregunta": "¿Cuál es la montaña más alta del mundo sobre el nivel del mar?",
-    "imagen": "images/montana.svg",
-    "alt": "Montaña nevada",
-    "opciones": ["Monte Everest", "Aconcagua", "Kilimanjaro", "Mont Blanc"],
-    "correcta": 0
-  },
-  {
-    "pregunta": "¿Cuántos minutos tiene una hora?",
-    "imagen": "images/reloj.svg",
-    "alt": "Reloj",
-    "opciones": ["100", "30", "90", "60"],
-    "correcta": 3
-  },
-  {
-    "pregunta": "¿Qué gas absorben las plantas del aire para realizar la fotosíntesis?",
-    "imagen": "images/arbol.svg",
-    "alt": "Árbol",
-    "opciones": ["Oxígeno", "Dióxido de carbono", "Nitrógeno", "Hidrógeno"],
-    "correcta": 1
-  }
+	{
+		"titulo": "Servicios gratuitos a la comunidad",
+		"texto": "Corte de cabello para damas, caballeros y niños, y trenzas y peinados infantiles: gratis. Manicure y pedicure: solo pagas el kit de bioseguridad. Atienden nuestros estudiantes, guiados por sus instructores. Sede Yopal.",
+		"imagen": "img/servicios.jpg"
+	},
+	{
+		"titulo": "Horarios del corte gratis",
+		"texto": "Lunes a viernes de 8:00 a 10:30 a. m. y de 2:00 a 4:30 p. m. · Sábados de 7:00 a. m. a 12:00 m. Calle 11 # 25-24, segundo piso, Yopal.",
+		"imagen": "img/corte-gratis.jpg"
+	},
+	{
+		"titulo": "Trabajo de nuestras estudiantes",
+		"texto": "Diseño en técnica Press On hecho por una estudiante de la jornada sabatina del Técnico en Cuidado Estético de Manos y Pies.",
+		"imagen": "img/unas-estudiante.jpg"
+	},
+	{
+		"titulo": "Módulo de Maquillaje Profesional",
+		"texto": "2 meses, clases 100 % presenciales y grupos de solo 10 personas para una formación personalizada. Ideal desde cero o para perfeccionarte.",
+		"imagen": "img/maquillaje-modulo.jpg"
+	},
+	{
+		"titulo": "¿No sabes qué estudiar en 2026?",
+		"texto": "Programas técnicos avalados por la Secretaría de Educación de Yopal, con práctica real desde el inicio. Cupos limitados.",
+		"imagen": "img/que-estudiar.jpg"
+	}
 ]
 
+
+
+
+
 [
-  {
-    "id": "cultura",
-    "nombre": "Cultura general",
-    "descripcion": "Colombia, planetas, formas y más",
-    "icono": "🌎",
-    "archivo": "cultura.json"
-  },
-  {
-    "id": "ciencia",
-    "nombre": "Ciencia y tecnología",
-    "descripcion": "Cuerpo humano, química y computación",
-    "icono": "🔬",
-    "archivo": "ciencia.json"
-  },
-  {
-    "id": "geografia",
-    "nombre": "Geografía e historia",
-    "descripcion": "Países, ríos, capitales y fechas",
-    "icono": "🗺️",
-    "archivo": "geografia.json"
-  }
+	{
+		"id": 1,
+		"nombre": "Técnico en Peluquería",
+		"tipo": "tecnico",
+		"duracion": "12 meses",
+		"precio": 3600000,
+		"icono": "img/peluqueria.svg",
+		"descripcion": "Formación completa para trabajar en salón: corte, color, peinados y tratamientos.",
+		"aprendes": ["Corte de cabello para dama", "Colorimetría y tinturas", "Peinados y cepillados", "Tratamientos capilares", "Atención al cliente en salón"]
+	},
+	{
+		"id": 2,
+		"nombre": "Técnico en Cuidado Estético Facial y Capilar",
+		"tipo": "tecnico",
+		"duracion": "12 meses",
+		"precio": 3600000,
+		"icono": "img/facial.svg",
+		"descripcion": "Aprende a cuidar la piel del rostro y la salud del cabello con protocolos profesionales.",
+		"aprendes": ["Tipos de piel", "Limpieza facial profunda", "Exfoliación y mascarillas", "Diagnóstico capilar", "Bioseguridad"]
+	},
+	{
+		"id": 3,
+		"nombre": "Técnico en Cuidado Estético de Manos y Pies",
+		"tipo": "tecnico",
+		"duracion": "12 meses",
+		"precio": 3200000,
+		"icono": "img/unas.svg",
+		"descripcion": "Manicure, pedicure y uñas con técnicas modernas y normas de higiene.",
+		"aprendes": ["Manicure y pedicure", "Esmaltado semipermanente", "Uñas acrílicas", "Decoración y nail art", "Higiene y bioseguridad"]
+	},
+	{
+		"id": 4,
+		"nombre": "Técnico en Corte de Cabello y Barbería",
+		"tipo": "tecnico",
+		"duracion": "12 meses",
+		"precio": 3400000,
+		"icono": "img/barberia.svg",
+		"descripcion": "Domina la máquina, la tijera y la navaja para trabajar o abrir tu propia barbería.",
+		"aprendes": ["Cortes clásicos y modernos", "Degradados (fade)", "Perfilado de barba", "Diseños con navaja", "Manejo del negocio"]
+	},
+	{
+		"id": 5,
+		"nombre": "Curso corto: Corte para Dama",
+		"tipo": "corto",
+		"duracion": "6 semanas",
+		"precio": 450000,
+		"icono": "img/tijera.svg",
+		"descripcion": "Cortes base y de tendencia para cabello femenino.",
+		"aprendes": ["Cortes en capas", "Bob y melena", "Flequillos", "Acabados"]
+	},
+	{
+		"id": 6,
+		"nombre": "Curso corto: Corte para Caballero",
+		"tipo": "corto",
+		"duracion": "6 semanas",
+		"precio": 450000,
+		"icono": "img/barberia.svg",
+		"descripcion": "Cortes masculinos clásicos y degradados básicos.",
+		"aprendes": ["Corte con máquina", "Corte con tijera", "Degradado básico", "Perfilado"]
+	},
+	{
+		"id": 7,
+		"nombre": "Curso corto: Maquillaje Profesional",
+		"tipo": "corto",
+		"duracion": "2 meses",
+		"precio": 550000,
+		"icono": "img/maquillaje.svg",
+		"descripcion": "Clases 100 % presenciales en grupos de solo 10 personas. Desde cero o para perfeccionarte.",
+		"aprendes": ["Preparación de la piel", "Teoría del color", "Maquillaje de día y noche", "Maquillaje para eventos"]
+	}
+]
+
+
+
+
+
+
+
+[
+	{ "minimo": 2, "descuento": 10, "texto": "Lleva 2 programas y ahorra el 10 %" },
+	{ "minimo": 3, "descuento": 15, "texto": "Lleva 3 o más programas y ahorra el 15 %" }
+]
+
+
+
+
+[
+	{
+		"ciudad": "Yopal",
+		"departamento": "Casanare",
+		"direccion": "Calle 11 # 25-24, segundo piso",
+		"telefono": "320 385 1122",
+		"whatsapp": "573203851122",
+		"horario": "Lunes a viernes 8:00 a. m. a 5:30 p. m. · Sábados 7:00 a. m. a 1:00 p. m.",
+		"lat": 5.3378,
+		"lng": -72.3959
+	},
+	{
+		"ciudad": "Tunja",
+		"departamento": "Boyacá",
+		"direccion": "Calle 17 # 12-44",
+		"telefono": "321 330 9712",
+		"whatsapp": "573213309712",
+		"horario": "Consultar horario con la sede",
+		"lat": 5.5352,
+		"lng": -73.3628
+	},
+	{
+		"ciudad": "Palmira",
+		"departamento": "Valle del Cauca",
+		"direccion": "Carrera 28 # 31-41, segundo piso",
+		"telefono": "318 775 1250",
+		"whatsapp": "573187751250",
+		"horario": "Consultar horario con la sede",
+		"lat": 3.5394,
+		"lng": -76.3036
+	}
 ]
